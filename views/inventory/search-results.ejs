@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+
+<h1>Search Results for "<%= searchTerm %>"</h1>
+
+<% if (vehicles.length === 0) { %>
+  <p>No vehicles match your search.</p>
+<% } else { %>
+  <div class="vehicle-grid">
+    <% vehicles.forEach(vehicle => { %>
+      <div class="vehicle-card">
+        <img src="<%= vehicle.inv_image %>" alt="<%= vehicle.inv_make %> <%= vehicle.inv_model %>"/>
+        <h2><%= vehicle.inv_make %> <%= vehicle.inv_model %></h2>
+        <p>Year: <%= vehicle.inv_year %></p>
+        <p>Price: $<%= vehicle.inv_price.toLocaleString() %></p>
+        <p>Mileage: <%= vehicle.inv_miles.toLocaleString() %> miles</p>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
